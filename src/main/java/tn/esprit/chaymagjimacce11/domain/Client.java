@@ -52,4 +52,16 @@ public class Client {
     @OneToMany(mappedBy = "client")
     @JsonIgnore
     private List<Reservation> reservations = new ArrayList<>();
+
+    public void addReservation(Reservation reservation) {
+        if (!reservations.contains(reservation)) {
+            reservations.add(reservation);
+        }
+        reservation.setClient(this);
+    }
+
+    public void removeReservation(Reservation reservation) {
+        reservations.remove(reservation);
+        reservation.setClient(null);
+    }
 }

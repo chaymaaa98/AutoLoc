@@ -82,4 +82,38 @@ public class Vehicule {
             inverseJoinColumns = @JoinColumn(name = "id_equipement"))
     @JsonIgnore
     private Set<Equipement> equipements = new HashSet<>();
+
+    public void addMaintenance(Maintenance maintenance) {
+        if (!maintenances.contains(maintenance)) {
+            maintenances.add(maintenance);
+        }
+        maintenance.setVehicule(this);
+    }
+
+    public void removeMaintenance(Maintenance maintenance) {
+        maintenances.remove(maintenance);
+        maintenance.setVehicule(null);
+    }
+
+    public void addReservation(Reservation reservation) {
+        if (!reservations.contains(reservation)) {
+            reservations.add(reservation);
+        }
+        reservation.setVehicule(this);
+    }
+
+    public void removeReservation(Reservation reservation) {
+        reservations.remove(reservation);
+        reservation.setVehicule(null);
+    }
+
+    public void addEquipement(Equipement equipement) {
+        equipements.add(equipement);
+        equipement.getVehicules().add(this);
+    }
+
+    public void removeEquipement(Equipement equipement) {
+        equipements.remove(equipement);
+        equipement.getVehicules().remove(this);
+    }
 }

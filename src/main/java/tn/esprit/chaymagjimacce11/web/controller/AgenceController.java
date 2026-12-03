@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.chaymagjimacce11.domain.Agence;
+import tn.esprit.chaymagjimacce11.domain.Employe;
 import tn.esprit.chaymagjimacce11.service.IAgenceService;
 
 import java.util.List;
@@ -80,5 +81,84 @@ public class AgenceController {
     })
     public void deleteById(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
         agenceService.deleteById(id);
+    }
+
+    @GetMapping("/{id}/employes")
+    @Operation(summary = "Lister les employés d'une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employés de l'agence récupérés"),
+            @ApiResponse(responseCode = "404", description = "Agence introuvable")
+    })
+    public List<Employe> findEmployes(@Parameter(description = "Identifiant de l'agence") @PathVariable Long id) {
+        return agenceService.findEmployesByAgence(id);
+    }
+
+    @PostMapping("/{agenceId}/employes/{employeId}")
+    @Operation(summary = "Affecter un employé à une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employé affecté à l'agence"),
+            @ApiResponse(responseCode = "400", description = "Employé déjà affecté à cette agence"),
+            @ApiResponse(responseCode = "404", description = "Agence ou employé introuvable")
+    })
+    public Agence affecterEmploye(
+            @Parameter(description = "Identifiant de l'agence") @PathVariable Long agenceId,
+            @Parameter(description = "Identifiant de l'employé") @PathVariable Long employeId
+    ) {
+        return agenceService.affecterEmploye(agenceId, employeId);
+    }
+
+    @DeleteMapping("/{agenceId}/employes/{employeId}")
+    @Operation(summary = "Désaffecter un employé d'une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Employé désaffecté de l'agence"),
+            @ApiResponse(responseCode = "400", description = "Employé non affecté à cette agence"),
+            @ApiResponse(responseCode = "404", description = "Agence ou employé introuvable")
+    })
+    public Agence desaffecterEmploye(
+            @Parameter(description = "Identifiant de l'agence") @PathVariable Long agenceId,
+            @Parameter(description = "Identifiant de l'employé") @PathVariable Long employeId
+    ) {
+        return agenceService.desaffecterEmploye(agenceId, employeId);
+    }
+
+    @PostMapping("/{agenceId}/vehicules/{vehiculeId}")
+    @Operation(summary = "Affecter un véhicule à une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Véhicule affecté à l'agence"),
+            @ApiResponse(responseCode = "400", description = "Véhicule déjà affecté à cette agence"),
+            @ApiResponse(responseCode = "404", description = "Agence ou véhicule introuvable")
+    })
+    public Agence affecterVehicule(
+            @Parameter(description = "Identifiant de l'agence") @PathVariable Long agenceId,
+            @Parameter(description = "Identifiant du véhicule") @PathVariable Long vehiculeId
+    ) {
+        return agenceService.affecterVehicule(agenceId, vehiculeId);
+    }
+
+    @DeleteMapping("/{agenceId}/vehicules/{vehiculeId}")
+    @Operation(summary = "Désaffecter un véhicule d'une agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Véhicule désaffecté de l'agence"),
+            @ApiResponse(responseCode = "400", description = "Véhicule non affecté à cette agence"),
+            @ApiResponse(responseCode = "404", description = "Agence ou véhicule introuvable")
+    })
+    public Agence desaffecterVehicule(
+            @Parameter(description = "Identifiant de l'agence") @PathVariable Long agenceId,
+            @Parameter(description = "Identifiant du véhicule") @PathVariable Long vehiculeId
+    ) {
+        return agenceService.desaffecterVehicule(agenceId, vehiculeId);
+    }
+
+    @PutMapping("/vehicules/{vehiculeId}/transfert/{agenceCibleId}")
+    @Operation(summary = "Transférer un véhicule vers une autre agence")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Véhicule transféré vers l'agence cible"),
+            @ApiResponse(responseCode = "404", description = "Véhicule ou agence cible introuvable")
+    })
+    public Agence transfererVehicule(
+            @Parameter(description = "Identifiant du véhicule") @PathVariable Long vehiculeId,
+            @Parameter(description = "Identifiant de l'agence cible") @PathVariable Long agenceCibleId
+    ) {
+        return agenceService.transfererVehicule(vehiculeId, agenceCibleId);
     }
 }

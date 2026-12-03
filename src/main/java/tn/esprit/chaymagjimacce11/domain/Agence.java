@@ -49,4 +49,28 @@ public class Agence {
     @OneToMany(mappedBy = "agence")
     @JsonIgnore
     private List<Vehicule> vehicules = new ArrayList<>();
+
+    public void addEmploye(Employe employe) {
+        if (!employes.contains(employe)) {
+            employes.add(employe);
+        }
+        employe.setAgence(this);
+    }
+
+    public void removeEmploye(Employe employe) {
+        employes.remove(employe);
+        employe.setAgence(null);
+    }
+
+    public void addVehicule(Vehicule vehicule) {
+        if (!vehicules.contains(vehicule)) {
+            vehicules.add(vehicule);
+        }
+        vehicule.setAgence(this);
+    }
+
+    public void removeVehicule(Vehicule vehicule) {
+        vehicules.remove(vehicule);
+        vehicule.setAgence(null);
+    }
 }

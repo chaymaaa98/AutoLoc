@@ -2,6 +2,7 @@ package tn.esprit.chaymagjimacce11.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.chaymagjimacce11.domain.Employe;
 import tn.esprit.chaymagjimacce11.exception.ResourceNotFoundException;
 import tn.esprit.chaymagjimacce11.repository.IEmployeRepository;
@@ -27,6 +28,7 @@ public class EmployeServiceImpl implements IEmployeService {
     }
 
     @Override
+    @Transactional
     public Employe create(Employe employe) {
         if (employe.getIdEmploye() != null) {
             throw new IllegalArgumentException("Un nouvel employé ne doit pas avoir d'identifiant");
@@ -36,17 +38,30 @@ public class EmployeServiceImpl implements IEmployeService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Employe findById(Long id) {
-        return employeRepository.findById(id)
+        Employe employe = employeRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Employe", id));
+        if (employe.getAgence() != null) {
+            employe.getAgence().getNom();
+        }
+        return employe;
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Employe> findAll() {
-        return employeRepository.findAll();
+        List<Employe> employes = employeRepository.findAll();
+        employes.forEach(e -> {
+            if (e.getAgence() != null) {
+                e.getAgence().getNom();
+            }
+        });
+        return employes;
     }
 
     @Override
+    @Transactional
     public Employe update(Long id, Employe employe) {
         Employe existant = findById(id);
         validerEmploye(employe);
